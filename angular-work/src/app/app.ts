@@ -14,6 +14,7 @@ import { Subjects } from './rxjs/subject/subject';
 import { CombineObservable } from './rxjs/combine-observable/combine-observable';
 import { ReactiveForms } from './rxjs/reactive-forms/reactive-forms';
 import { Unsubscribe } from './rxjs/unsubscribe/unsubscribe';
+import { Highlight } from './highlight';
 
 @Component({
   selector: 'app-root',
@@ -32,6 +33,7 @@ import { Unsubscribe } from './rxjs/unsubscribe/unsubscribe';
     CombineObservable,
     ReactiveForms,
     Unsubscribe,
+    Highlight,
   ],
   templateUrl: './app.html',
   styleUrl: './app.css',
@@ -39,53 +41,56 @@ import { Unsubscribe } from './rxjs/unsubscribe/unsubscribe';
 // of,from,pipe,map,filter,first,interval,take,forkJoin,combineLatest
 // concat,distinctUntilChange,debounceTime,mergemap,switchmap,exhaustmap
 // catchError,retry,shareReplay,firstValuefrom,lastValuefrom
-export class App {
-  protected title = 'angular-practice';
+// export class App {
+//   protected title = 'angular-practice';
 
-  postArray = [
-    { title: 'abc1', description: 'abc description' },
-    { title: 'abc2', description: 'abc description' },
-    { title: 'abc3', description: 'abc description' },
-  ];
-  promise = new Promise((resolve, reject) => {
-    setTimeout(() => {
-      resolve('Resolve the promise. sending data');
-    }, 2000);
-  });
-  postsArrayObservable = from(this.postArray);
-  promiseObservable = from(this.promise);
-  // Observable is like blueprint or producer of data
-  // it doesnot emit value value until we subscribe
-  myObservalbe = new Observable((subscriber) => {
-    subscriber.next(1);
-    subscriber.next(12);
-    subscriber.next(13);
-    subscriber.complete();
-  });
+//   postArray = [
+//     { title: 'abc1', description: 'abc description' },
+//     { title: 'abc2', description: 'abc description' },
+//     { title: 'abc3', description: 'abc description' },
+//   ];
+//   promise = new Promise((resolve, reject) => {
+//     setTimeout(() => {
+//       resolve('Resolve the promise. sending data');
+//     }, 2000);
+//   });
+//   postsArrayObservable = from(this.postArray);
+//   promiseObservable = from(this.promise);
+//   // Observable is like blueprint or producer of data
+//   // it doesnot emit value value until we subscribe
+//   myObservalbe = new Observable((subscriber) => {
+//     subscriber.next(1);
+//     subscriber.next(12);
+//     subscriber.next(13);
+//     subscriber.complete();
+//   });
 
-  // An observer is anobject that reacts to the data emitted by Observable
-  // it contain 3 callback next,error and complete
+//   // An observer is anobject that reacts to the data emitted by Observable
+//   // it contain 3 callback next,error and complete
 
-  observer = {
-    next: (x: any) => console.log('Value:', x),
-    error: (err: any) => console.log('Error:', err),
-    complete: () => console.log('Done!'),
-  };
-  ngOnInit() {
-    // this.myObservalbe.subscribe((value) => console.log('Promise done', value));
-    // this.promiseObservable.subscribe((value) => console.log(value));
-    // this.postsArrayObservable.subscribe((val) => {
-    //   console.log(val);
-    // });
-  }
+//   observer = {
+//     next: (x: any) => console.log('Value:', x),
+//     error: (err: any) => console.log('Error:', err),
+//     complete: () => console.log('Done!'),
+//   };
+//   ngOnInit() {
+//     // this.myObservalbe.subscribe((value) => console.log('Promise done', value));
+//     // this.promiseObservable.subscribe((value) => console.log(value));
+//     // this.postsArrayObservable.subscribe((val) => {
+//     //   console.log(val);
+//     // });
+//   }
 
-  ngAfterViewInit() {
-    fromEvent(document.getElementById('click-btn')!, 'click').subscribe((val) =>
-      console.log(val)
-    );
-  }
+//   ngAfterViewInit() {
+//     fromEvent(document.getElementById('click-btn')!, 'click').subscribe((val) =>
+//       console.log(val)
+//     );
+//   }
 
-  handleHeaderClose(msg: string) {
-    console.log('Header closed:', msg);
-  }
-}
+//   handleHeaderClose(msg: string) {
+//     console.log('Header closed:', msg);
+//   }
+// }
+
+// ===================================================================
+export class App {}
