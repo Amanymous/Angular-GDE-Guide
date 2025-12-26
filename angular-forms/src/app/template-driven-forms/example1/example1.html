@@ -1,0 +1,45 @@
+<!-- <input type="text" [(ngModel)]="userName" />
+<p>Hi ,{{ userName }}</p> -->
+<form #form="ngForm" (ngSubmit)="onSubmit(form)">
+  <label for="name">Name</label>
+  <!-- <input
+    type="text"
+    id="name"
+    name="name"
+    [(ngModel)]="user.name"
+    minlength="5"
+    required
+  /> -->
+  <input
+    type="text"
+    id="name"
+    name="name"
+    [(ngModel)]="user.name"
+    #name="ngModel"
+    minlength="5"
+    required
+  />
+  <!-- @if(name.pristine){
+  <div class="error">Name is pristine (unchanged)</div>
+  } 
+  @if(form.controls['name'].dirty){
+  <div class="error">Name is dirty (modified)</div>
+  }  -->
+  @if(form.submitted && !form.controls['name'].valid){
+  <div class="error">Name is required</div>
+  }
+  <!-- @else if() -->
+  <label for="name">Email</label>
+  <input
+    type="email"
+    id="email"
+    name="email"
+    [(ngModel)]="user.email"
+    #email="ngModel"
+    required
+  />
+  @if(form.submitted && !email.valid){
+  <div class="error">Email is required</div>
+  }
+  <button type="submit">Submit</button>
+</form>

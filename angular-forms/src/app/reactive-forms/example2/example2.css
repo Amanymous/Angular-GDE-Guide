@@ -1,0 +1,36 @@
+/* .form-input,
+fieldset {
+  margin: 20px;
+}
+
+button[type="submit"] {
+  margin-inline-end: 15px;
+}
+
+input.ng-valid,
+select.ng-valid {
+  border: 2px solid green;
+}
+
+input.ng-invalid,
+select.ng-invalid {
+  border: 2px solid red;
+}
+
+input.ng-pristine {
+  border: 2px solid grey;
+}
+
+small {
+  color: red;
+  font-size: small;
+}
+
+.phoneNo {
+  margin: 10px;
+} */
+
+.scrollable-card {
+  max-height: 80vh;
+  overflow-y: auto;
+}

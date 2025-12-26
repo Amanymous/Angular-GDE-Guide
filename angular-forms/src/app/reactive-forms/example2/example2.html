@@ -1,0 +1,227 @@
+@let form = registerForm()!;
+
+<div class="d-flex justify-content-center align-items-center vh-90 bg-light">
+  <div class="card shadow p-4 w-50 scrollable-card" style="margin-top: 100px">
+    <div class="card-body">
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
+        <h2 class="card-title text-center mb-4">Registeration Form</h2>
+        <fieldset formGroupName="personal" class="mb-4">
+          <legend class="mb-3">Personal Details</legend>
+
+          <div class="form-group mb-3">
+            <label for="username"> Username: </label>
+            <input
+              class="form-control"
+              id="username"
+              formControlName="username"
+            />
+
+            @let username = form.get('personal.username'); @if(username?.invalid
+            && username?.touched){
+            <div>
+              <small class="text-danger">
+                @if (username?.hasError('minlength')) {
+                <span>Minimum 3 characters required</span>
+                } @else if(username?.hasError('userNameTaken')){Username is
+                already taken. } @else {Username is required.}
+              </small>
+            </div>
+            }
+          </div>
+
+          <div class="form-group mb-3">
+            <label for="email"> Email: </label>
+            <input
+              class="form-control"
+              id="email"
+              type="email"
+              formControlName="email"
+            />
+
+            @let email = form.get('personal.email'); @if(email?.invalid &&
+            email?.touched){
+            <div>
+              <small class="text-danger">
+                @if (email?.hasError('email')) {
+                <span>Enter valid email address</span>
+                } @else {email is required}
+              </small>
+            </div>
+            }
+          </div>
+
+          <div class="form-group mb-3">
+            <label for="password"> Password: </label>
+            <input
+              class="form-control"
+              id="password"
+              type="password"
+              formControlName="password"
+            />
+
+            @let password = form.get('personal.password'); @if(password?.invalid
+            && password?.touched){
+            <div>
+              <small class="text-danger">
+                @if (password?.hasError('minlength')) {
+                <span>Minimum 8 characters required</span>
+                } @else {password is required}
+              </small>
+            </div>
+            }
+          </div>
+        </fieldset>
+
+        <fieldset formGroupName="address">
+          <legend>Address</legend>
+          <div class="form-group mb-3">
+            <label for="street"> Street: </label>
+            <input
+              class="form-control"
+              type="text"
+              id="street"
+              formControlName="street"
+            />
+
+            @let street = form.get('address.street'); @if(street?.invalid &&
+            street?.touched){
+            <div>
+              <small class="text-danger">
+                @if (street?.untouched || street?.touched) {
+                <span>street is required</span>
+                }
+              </small>
+            </div>
+            }
+          </div>
+
+          <div class="form-group mb-3">
+            <label for="city"> City: </label>
+            <input
+              class="form-control"
+              type="text"
+              id="city"
+              formControlName="city"
+            />
+
+            @let city = form.get('address.city'); @if(city?.invalid &&
+            city?.touched){
+            <div>
+              <small class="text-danger">
+                @if (city?.touched) {
+                <span>city is required</span>
+                }
+              </small>
+            </div>
+            }
+          </div>
+
+          <div class="form-group mb-3">
+            <label for="zipCode"> ZipCode: </label>
+            <input
+              class="form-control"
+              type="number"
+              id="zipCode"
+              formControlName="zipCode"
+            />
+
+            @let zipCode = form.get('address.zipCode'); @if(zipCode?.invalid &&
+            zipCode?.touched){
+            <div>
+              <small class="text-danger">
+                @if (zipCode?.hasError('pattern')) {
+                <span>zipCode must be 6 digits</span>
+                } @else{
+                <span>zipCode is required</span>
+                }
+              </small>
+            </div>
+            }
+          </div>
+        </fieldset>
+
+        <fieldset formArrayName="phoneNumbers">
+          <legend>Phone Number</legend>
+          <!-- @let phoneNumbers = form.get('phoneNumbers');  -->
+          @for(phone of phoneNumbers.controls; track $index){
+          <div class="mb-3" [formGroupName]="$index">
+            <div class="row g-2">
+              <div class="col-md-8">
+                <input
+                  class="form-control"
+                  type="phone"
+                  placeholder="Phone Number"
+                  formControlName="number"
+                />
+              </div>
+              <div class="col-md-3">
+                <select class="form-control" formControlName="type">
+                  <option value="home">Home</option>
+                  <option value="work">Work</option>
+                  <option value="mobile">Mobile</option>
+                </select>
+              </div>
+              <div class="col-md-1">
+                @let phoneNumber = phone.get('number'); @if(phoneNumber?.invalid
+                && phoneNumber?.touched){
+                <div>
+                  <small class="text-danger">
+                    @if (phoneNumber?.hasError('pattern')) {
+                    <span>Invalid Phone number (must be 10 digits)</span>
+                    } @else{
+                    <span>Phone number is required</span>
+                    }
+                  </small>
+                </div>
+                }
+                <button
+                  class="btn btn-danger"
+                  type="button"
+                  (click)="removePhoneNumber($index)"
+                >
+                  Remove
+                </button>
+              </div>
+            </div>
+          </div>
+          }
+          <button
+            class="btn btn-primary"
+            type="button"
+            (click)="addPhoneNumber()"
+          >
+            Add Phone Number
+          </button>
+        </fieldset>
+        <div class="form-check">
+          <input
+            class="form-check mb-3"
+            type="checkbox"
+            id="terms"
+            formControlName="terms"
+          />
+          <label for="terms">Agree to terms and conditions</label>
+          @let terms = form.get('terms'); @if(terms?.touched){
+          <div>
+            @if(terms?.hasError('requiredTrue')){
+            <small class="text-danger"
+              >You must accept the terms and condition</small
+            >
+            }
+          </div>
+          }
+        </div>
+        <div class="form-group mb-3 text-center">
+          <button
+            class="btn btn-success"
+            type="submit"
+            [disabled]="form.invalid"
+          >
+            Submit
+          </button>
+        </div>
+        <pre>{{ form.value | json }}</pre>
+      </form>
+    </div>
+  </div>
+</div>

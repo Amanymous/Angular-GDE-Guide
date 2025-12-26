@@ -1,0 +1,107 @@
+<form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+  <h2>User Registeration Form Reactive</h2>
+  <div class="form-input">
+    <label for="name">Name:</label>
+    <input type="text" id="name" formControlName="name" />
+    @let name = registerForm.get('name'); @if(name?.invalid && name?.touched){
+    <div>
+      <small>
+        @if (name?.errors!['required']) {
+        <span>Name is required</span>
+        } @else if (name?.errors!['minlength']) {
+        <span>Minimum 3 characters required</span>
+        } @else if (name?.errors?.['pattern']) {
+        <span>Enter proper email address</span>
+        } @else if(name?.errors!['maxLength']){ Maximum 50 characters allowed }
+      </small>
+    </div>
+    }
+  </div>
+
+  <div class="form-input">
+    <label for="email">Email:</label>
+    <input type="email" id="email" formControlName="email" />
+    @let email = registerForm.get('email'); @if(email?.invalid &&
+    email?.touched){
+    <div>
+      <small>
+        @if (email?.errors!['email']) {
+        <span>Enter valid Email address.</span>
+        } @else {
+        <span>Email is required.</span>
+        }
+      </small>
+    </div>
+    }
+  </div>
+
+  <div class="form-input">
+    <label for="password">Password:</label>
+    <input type="password" id="password" formControlName="password" />
+    @let password = registerForm.get('password'); @if(password?.invalid &&
+    password?.touched){
+    <div>
+      <small>
+        @if (password?.errors!['minlength']) {
+        <span>Minlength 8 characters required.</span>
+        } @else {
+        <span>Password is required.</span>
+        }
+      </small>
+    </div>
+    }
+  </div>
+
+  <div class="form-input">
+    <label for="age">Age:</label>
+    <input type="number" id="age" formControlName="age" />
+    @let age = registerForm.get('age'); @if(age?.invalid && age?.touched){
+    <div>
+      <small>
+        @if (age?.errors?.['minlength']) {
+        <span>Minimum age is 18.</span>
+        } @else if(name?.errors?.['max']){ Maximum age is 18 } @else {
+        <span>Age is required.</span>
+        }
+      </small>
+    </div>
+    }
+  </div>
+
+  <div class="form-input">
+    <label for="gender">Gender:</label>
+    <select type="text" id="gender" formControlName="gender">
+      <option value="" disabled>Select Gender</option>
+      <option value="male">Male</option>
+      <option value="female">Female</option>
+    </select>
+    @let gender = registerForm.get('gender'); @if(gender?.invalid &&
+    gender?.touched){
+    <div>
+      <small>
+        <span>Gender is required.</span>
+      </small>
+    </div>
+    }
+  </div>
+
+  <div class="form-input">
+    <input type="checkbox" id="terms" formControlName="terms" />
+    <label for="terms">I agree to the terms and Conditions</label>
+    @let terms = registerForm.get('terms'); @if(terms?.invalid &&
+    terms?.touched){
+    <div>
+      <small>
+        <span>You must accept the terms and condition.</span>
+      </small>
+    </div>
+    }
+  </div>
+  <div class="form-input">
+    <button type="submit" [disabled]="registerForm.invalid">Register</button>
+    <!-- <button type="submit">Register</button> -->
+    <button type="button" (click)="reset()">Reset</button>
+  </div>
+
+  <pre>{{ registerForm.value | json }}</pre>
+</form>

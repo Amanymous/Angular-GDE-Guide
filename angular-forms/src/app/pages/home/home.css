@@ -1,0 +1,13 @@
+.error {
+  color: red;
+  font-size: 15px;
+}
+
+/* input.ng-pristine {
+  background-color: #f0f0f0;
+}
+
+input.ng-dirty {
+  background-color: green;
+  color: white;
+} */
